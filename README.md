@@ -72,6 +72,8 @@ The CSS includes a print layout.
 
 - Fresh Colab runtime installs, loads and launches from top to bottom.
 - Safety checker is enabled in the public app.
+
+- Delete README
 - Model and LoRA credits include creators, links and licenses.
 - Every example image includes complete settings.
 - The six seed grids and written observations are added.
