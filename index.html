@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Latent Archive — Project Documentation</title>
+  <meta
+    name="description"
+    content="Documentation for The Latent Archive, a user-facing Stable Diffusion 1.5 image-generation application."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Russo+One&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="hero">
+    <p class="eyebrow">Creative Coding Advanced · Final Project</p>
+    <h1>The Latent Archive</h1>
+    <p class="hero-copy">
+      A user-facing image-generation archive built with Stable Diffusion 1.5,
+      two base checkpoints and two self-trained visual concepts.
+    </p>
+
+    <dl class="project-meta">
+      <div>
+        <dt>Author</dt>
+        <dd>[YOUR NAME]</dd>
+      </div>
+      <div>
+        <dt>Course</dt>
+        <dd>Creative Coding Advanced</dd>
+      </div>
+      <div>
+        <dt>Semester</dt>
+        <dd>[SEMESTER / YEAR]</dd>
+      </div>
+      <div>
+        <dt>Institution</dt>
+        <dd>TH Nürnberg · Fakultät Design</dd>
+      </div>
+    </dl>
+
+    <nav aria-label="Documentation sections">
+      <a href="#overview">Overview</a>
+      <a href="#interface">Interface</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#atlas">Parameter Atlas</a>
+      <a href="#results">Results</a>
+      <a href="#reflection">Reflection</a>
+      <a href="#credits">Credits</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="overview" class="section section-intro">
+      <div class="section-heading">
+        <p class="section-index">01</p>
+        <h2>Project overview</h2>
+      </div>
+
+      <div class="two-column">
+        <div>
+          <h3>Abstract</h3>
+          <p>
+            <em>The Latent Archive</em> turns a Stable Diffusion 1.5 pipeline
+            into an interface intended for users without prior knowledge of
+            diffusion models. A visitor describes an image, selects a base
+            model and an optional trained concept, adjusts a small set of
+            explained controls and generates a reproducible image.
+          </p>
+          <p>
+            The project treats generation as opening an archive: the prompt
+            defines what is being searched for, while the selected checkpoint,
+            LoRA, CFG scale, inference steps and seed determine how that request
+            is interpreted.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Core capabilities</h3>
+          <ul>
+            <li>Stable Diffusion 1.5 and DreamShaper 8 checkpoint selection</li>
+            <li>Pomegranate, Ocean and None concept selection</li>
+            <li>Adjustable LoRA influence</li>
+            <li>Prompt and negative prompt</li>
+            <li>CFG scale and inference steps</li>
+            <li>Random or fixed seed mode</li>
+            <li>Complete generation metadata and downloadable PNG</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="concept" class="section">
+      <div class="section-heading">
+        <p class="section-index">02</p>
+        <h2>Concept and visual direction</h2>
+      </div>
+
+      <div class="two-column">
+        <div>
+          <h3>The archive metaphor</h3>
+          <p>
+            The interface is designed as a digital image archive rather than
+            a generic technical form. The generated image occupies the visual
+            centre, the prompt appears first, and the settings are organised
+            as a sequence of readable decisions.
+          </p>
+          <p>
+            The charcoal background, cream image frame, large display type and
+            restrained texture reference old catalogues, photographic books
+            and stored visual material.
+          </p>
+        </div>
+
+        <div>
+          <h3>Dynamic concept themes</h3>
+          <p>
+            The interface keeps one consistent structure while changing its
+            visual atmosphere according to the selected LoRA.
+          </p>
+          <div class="theme-list">
+            <article class="theme none">
+              <h4>None</h4>
+              <p>Neutral charcoal, cream and muted yellow.</p>
+            </article>
+            <article class="theme pomegranate">
+              <h4>Pomegranate</h4>
+              <p>Wine red, dusty pink and warmer image framing.</p>
+            </article>
+            <article class="theme ocean">
+              <h4>Ocean</h4>
+              <p>Dark petrol, desaturated blue and cooler framing.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interface" class="section">
+      <div class="section-heading">
+        <p class="section-index">03</p>
+        <h2>Interface and interaction design</h2>
+      </div>
+
+      <div class="interface-map">
+        <article>
+          <span>Step 01</span>
+          <h3>Describe the image</h3>
+          <p>
+            The prompt and exclusion field appear first across the full width,
+            establishing the image idea before exposing technical controls.
+          </p>
+        </article>
+        <article>
+          <span>Step 02</span>
+          <h3>Choose a source</h3>
+          <p>
+            The user selects the base checkpoint, optional visual concept and
+            strength of the LoRA.
+          </p>
+        </article>
+        <article>
+          <span>Step 03</span>
+          <h3>Shape the result</h3>
+          <p>
+            CFG, inference steps and seed mode are labelled with short
+            explanations and atlas-informed defaults.
+          </p>
+        </article>
+        <article>
+          <span>Step 04</span>
+          <h3>Generate</h3>
+          <p>
+            One action creates the image, saves the PNG and JSON metadata, and
+            displays the exact settings needed for reproduction.
+          </p>
+        </article>
+      </div>
+
+      <figure class="placeholder">
+        <div class="placeholder-box">
+          Add a final full-page screenshot as
+          <code>assets/interface-final.png</code>
+        </div>
+        <figcaption>
+          Final Gradio interface. Replace this placeholder after the interface
+          is frozen.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="pipeline" class="section">
+      <div class="section-heading">
+        <p class="section-index">04</p>
+        <h2>Technical pipeline</h2>
+      </div>
+
+      <div class="pipeline">
+        <div>Prompt + negative prompt</div>
+        <span>→</span>
+        <div>Checkpoint selection</div>
+        <span>→</span>
+        <div>Optional LoRA + weight</div>
+        <span>→</span>
+        <div>CFG + steps + seed</div>
+        <span>→</span>
+        <div>512 × 512 generation</div>
+        <span>→</span>
+        <div>PNG + JSON metadata</div>
+      </div>
+
+      <div class="technical-grid">
+        <article>
+          <h3>Runtime</h3>
+          <p>Google Colab with a T4 GPU.</p>
+        </article>
+        <article>
+          <h3>Frameworks</h3>
+          <p>Python, Diffusers, PyTorch and Gradio.</p>
+        </article>
+        <article>
+          <h3>Precision</h3>
+          <p>FP16 inference at the native 512 × 512 SD 1.5 resolution.</p>
+        </article>
+        <article>
+          <h3>Reproducibility</h3>
+          <p>
+            Fixed seed mode and complete metadata allow the same image to be
+            regenerated with identical settings.
+          </p>
+        </article>
+      </div>
+
+      <div class="warning">
+        <strong>Final verification before publishing:</strong>
+        confirm that the public notebook keeps the safety checker enabled and
+        that model switching releases the previous pipeline cleanly.
+      </div>
+    </section>
+
+    <section id="atlas" class="section">
+      <div class="section-heading">
+        <p class="section-index">05</p>
+        <h2>Parameter atlas</h2>
+      </div>
+
+      <p class="section-lead">
+        The atlas isolates one or two variables while keeping the prompt, seed
+        and remaining settings fixed. This turns subjective image comparison
+        into a systematic study of the controls exposed in the interface.
+      </p>
+
+      <article class="study">
+        <div class="study-header">
+          <div>
+            <p class="study-label">Study A</p>
+            <h3>CFG × inference steps</h3>
+          </div>
+          <dl>
+            <div><dt>Model</dt><dd>DreamShaper 8</dd></div>
+            <div><dt>LoRA</dt><dd>Pomegranate · 0.8</dd></div>
+            <div><dt>Seed</dt><dd>24680</dd></div>
+          </dl>
+        </div>
+
+        <img
+          src="assets/cfg-steps-grid.png"
+          alt="Five by five grid comparing CFG values and inference steps"
+          loading="lazy"
+        >
+
+        <div class="observations">
+          <h4>Observations</h4>
+          <p>
+            Low CFG values produced looser and more decorative interpretations.
+            Around CFG 7 the prompt, composition and LoRA influence appeared
+            well balanced. CFG 12 introduced harder edges, stronger contrast
+            and less natural structures.
+          </p>
+          <p>
+            The clearest improvement occurred between 8 and 25 steps. Results
+            at 25–35 steps were generally stable and detailed, while 40 steps
+            did not consistently improve the image. The interface therefore
+            uses CFG 7 and 25 steps as practical defaults.
+          </p>
+        </div>
+      </article>
+
+      <article class="study">
+        <div class="study-header">
+          <div>
+            <p class="study-label">Study B</p>
+            <h3>LoRA-weight sweep</h3>
+          </div>
+          <dl>
+            <div><dt>Model</dt><dd>DreamShaper 8</dd></div>
+            <div><dt>CFG</dt><dd>7</dd></div>
+            <div><dt>Steps</dt><dd>25</dd></div>
+            <div><dt>Seed</dt><dd>24680</dd></div>
+          </dl>
+        </div>
+
+        <img
+          src="assets/lora-weight-sweep.png"
+          alt="LoRA weight sweep from zero to one"
+          loading="lazy"
+        >
+
+        <div class="observations">
+          <h4>Observations</h4>
+          <p>
+            At weight 0.0 the checkpoint produced a literal, smooth fruit form.
+            The first strong structural transformation appeared around 0.5,
+            when the object became more vessel-like and sculptural.
+          </p>
+          <p>
+            Weight 0.75 created a strong but still controlled visual identity.
+            At 1.0 the LoRA became dominant and introduced denser ornamental
+            details. The most useful range was therefore approximately
+            0.5–0.75.
+          </p>
+        </div>
+      </article>
+
+      <article class="study incomplete">
+        <div class="study-header">
+          <div>
+            <p class="study-label">Study C</p>
+            <h3>Six 5 × 5 seed grids</h3>
+          </div>
+        </div>
+
+        <p>
+          Add the six completed grids here after generation:
+        </p>
+        <ol>
+          <li>Stable Diffusion 1.5 · no LoRA</li>
+          <li>Stable Diffusion 1.5 · Pomegranate 0.5</li>
+          <li>Stable Diffusion 1.5 · Pomegranate 1.0</li>
+          <li>DreamShaper 8 · no LoRA</li>
+          <li>DreamShaper 8 · Pomegranate 0.5</li>
+          <li>DreamShaper 8 · Pomegranate 1.0</li>
+        </ol>
+
+        <div class="seed-grid-placeholders">
+          <div>assets/sd15-without-lora.png</div>
+          <div>assets/sd15-pomegranate-05.png</div>
+          <div>assets/sd15-pomegranate-10.png</div>
+          <div>assets/dreamshaper-without-lora.png</div>
+          <div>assets/dreamshaper-pomegranate-05.png</div>
+          <div>assets/dreamshaper-pomegranate-10.png</div>
+        </div>
+      </article>
+    </section>
+
+    <section id="results" class="section">
+      <div class="section-heading">
+        <p class="section-index">06</p>
+        <h2>Example generations</h2>
+      </div>
+
+      <p class="section-lead">
+        Replace these placeholders with a small selection of final images.
+        Every published image should include its complete settings.
+      </p>
+
+      <div class="example-grid">
+        <article class="example-card">
+          <div class="example-placeholder">Example image 01</div>
+          <h3>Pomegranate study</h3>
+          <dl>
+            <div><dt>Model</dt><dd>[MODEL]</dd></div>
+            <div><dt>LoRA</dt><dd>[LORA + WEIGHT]</dd></div>
+            <div><dt>Seed</dt><dd>[SEED]</dd></div>
+            <div><dt>CFG / Steps</dt><dd>[CFG] / [STEPS]</dd></div>
+            <div><dt>Prompt</dt><dd>[FULL PROMPT]</dd></div>
+            <div><dt>Negative</dt><dd>[FULL NEGATIVE PROMPT]</dd></div>
+          </dl>
+        </article>
+
+        <article class="example-card">
+          <div class="example-placeholder">Example image 02</div>
+          <h3>Ocean study</h3>
+          <dl>
+            <div><dt>Model</dt><dd>[MODEL]</dd></div>
+            <div><dt>LoRA</dt><dd>[LORA + WEIGHT]</dd></div>
+            <div><dt>Seed</dt><dd>[SEED]</dd></div>
+            <div><dt>CFG / Steps</dt><dd>[CFG] / [STEPS]</dd></div>
+            <div><dt>Prompt</dt><dd>[FULL PROMPT]</dd></div>
+            <div><dt>Negative</dt><dd>[FULL NEGATIVE PROMPT]</dd></div>
+          </dl>
+        </article>
+
+        <article class="example-card">
+          <div class="example-placeholder">Example image 03</div>
+          <h3>Checkpoint comparison</h3>
+          <dl>
+            <div><dt>Model</dt><dd>[MODEL]</dd></div>
+            <div><dt>LoRA</dt><dd>[LORA + WEIGHT]</dd></div>
+            <div><dt>Seed</dt><dd>[SEED]</dd></div>
+            <div><dt>CFG / Steps</dt><dd>[CFG] / [STEPS]</dd></div>
+            <div><dt>Prompt</dt><dd>[FULL PROMPT]</dd></div>
+            <div><dt>Negative</dt><dd>[FULL NEGATIVE PROMPT]</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="reflection" class="section">
+      <div class="section-heading">
+        <p class="section-index">07</p>
+        <h2>Findings, difficulties and limitations</h2>
+      </div>
+
+      <div class="reflection-grid">
+        <article>
+          <h3>Findings</h3>
+          <p>
+            The studies showed that moderate parameter values were more useful
+            than simply maximising each control. CFG 7 and 25 steps provided a
+            reliable balance, while a LoRA weight around 0.5–0.75 preserved the
+            prompt while making the trained concept visible.
+          </p>
+        </article>
+
+        <article>
+          <h3>Difficulties</h3>
+          <p>
+            The most time-consuming parts were reliable model and LoRA
+            switching, maintaining a consistent custom design across Gradio
+            components, and separating interface generation from the large
+            atlas studies.
+          </p>
+        </article>
+
+        <article>
+          <h3>Limitations</h3>
+          <p>
+            The application is limited to SD 1.5 and 512 × 512 images. Results
+            remain sensitive to prompt wording and seed choice. Strong LoRA
+            weights can override prompt details, and model switching is slower
+            than changing a LoRA.
+          </p>
+        </article>
+
+        <article>
+          <h3>Failure shown in the demo</h3>
+          <p>
+            [Describe one real limitation or failed generation that you will
+            show during the five-minute live demo.]
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="llm" class="section">
+      <div class="section-heading">
+        <p class="section-index">08</p>
+        <h2>Working with large language models</h2>
+      </div>
+
+      <div class="two-column">
+        <div>
+          <p>
+            A large language model was used as an iterative coding and design
+            collaborator. It supported notebook planning, Python explanation,
+            Gradio implementation, debugging, copy editing and documentation
+            structure.
+          </p>
+          <p>
+            Suggestions were not accepted automatically. Interface versions
+            were repeatedly tested and visually evaluated, and several
+            proposals were rejected or rewritten when they did not fit the
+            project concept or caused technical problems.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Human decisions remained central</h3>
+          <ul>
+            <li>Artistic direction and archive metaphor</li>
+            <li>Selection and training of the two LoRAs</li>
+            <li>Evaluation of generated images</li>
+            <li>Rejection of unsuitable interface proposals</li>
+            <li>Testing and correction of code in Colab</li>
+            <li>Final written observations and conclusions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="credits" class="section">
+      <div class="section-heading">
+        <p class="section-index">09</p>
+        <h2>Credits, licenses and responsible use</h2>
+      </div>
+
+      <div class="credits-grid">
+        <article>
+          <h3>Models</h3>
+          <ul>
+            <li>
+              Stable Diffusion 1.5 — add exact model URL, creator and license.
+            </li>
+            <li>
+              DreamShaper 8 — add exact model URL, creator and license.
+            </li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>LoRAs</h3>
+          <ul>
+            <li>Pomegranate LoRA — trained by [YOUR NAME].</li>
+            <li>Ocean LoRA — trained by [YOUR NAME].</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>Software</h3>
+          <ul>
+            <li>PyTorch</li>
+            <li>Hugging Face Diffusers</li>
+            <li>Gradio</li>
+            <li>Google Colab</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>Responsible use</h3>
+          <p>
+            The LoRAs do not represent a real person. The final public app must
+            keep its safety checker enabled. Generated images should be treated
+            as synthetic media and published together with their settings.
+          </p>
+        </article>
+      </div>
+
+      <p class="reference-note">
+        Format inspiration:
+        <a href="https://dreambooth.github.io/" target="_blank" rel="noreferrer">
+          DreamBooth project page
+        </a>.
+        The structure is used only as documentation inspiration; the visual
+        design and project content are original to The Latent Archive.
+      </p>
+    </section>
+
+    <section id="links" class="section final-section">
+      <div class="section-heading">
+        <p class="section-index">10</p>
+        <h2>Project links</h2>
+      </div>
+
+      <div class="link-grid">
+        <a href="[COLAB NOTEBOOK URL]">Open Colab notebook</a>
+        <a href="[GITHUB REPOSITORY URL]">Open GitHub repository</a>
+        <a href="[LIVE GRADIO URL]">Open live demo</a>
+        <a href="[PDF URL]">Download documentation PDF</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>The Latent Archive · Creative Coding Advanced · [SEMESTER / YEAR]</p>
+  </footer>
+</body>
+</html>
